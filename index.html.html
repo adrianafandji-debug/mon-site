@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carin — Graphiste & Développeur Web/App</title>
+<meta name="description" content="Portfolio de Carin : identité visuelle, direction artistique, développement web et applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ========== RESET & TOKENS ========== */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
+
+  :root{
+    --canvas:#ffffff;
+    --ink:#14121a;
+    --ink-soft:#4a4756;
+
+    /* Palette DESIGN (mode par défaut) */
+    --accent:#FF4B3E;      /* corail vif */
+    --accent-2:#FFC93C;    /* jaune tournesol */
+    --accent-3:#7B2FF7;    /* violet raisin */
+    --accent-4:#2B4EFF;    /* bleu électrique */
+    --display-font:'Space Grotesk', sans-serif;
+    --pattern-opacity: 1;
+  }
+
+  body.mode-dev{
+    --accent:#2B4EFF;
+    --accent-2:#00D9A3;
+    --accent-3:#FF4B3E;
+    --accent-4:#7B2FF7;
+    --display-font:'JetBrains Mono', monospace;
+  }
+
+  body{
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    transition:background .4s ease;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  section{padding:7rem 1.5rem;}
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  :focus-visible{
+    outline:3px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  ::selection{background:var(--accent);color:#fff;}
+
+  h1,h2,h3{font-family:var(--display-font);font-weight:700;line-height:1.05;letter-spacing:-0.02em;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    color:var(--accent);
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:.5rem;
+    margin-bottom:1.2rem;
+    transition:color .4s ease;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px;height:8px;
+    background:var(--accent);
+    border-radius:50%;
+    transition:background .4s ease;
+  }
+
+  /* ========== HEADER ========== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1.5px solid var(--ink);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;
+    padding:1.1rem 1.5rem;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;
+  }
+  .logo{
+    font-family:var(--display-font);
+    font-weight:700;font-size:1.35rem;
+    letter-spacing:-0.02em;
+    display:flex;align-items:center;gap:.4rem;
+  }
+  .logo .dot{color:var(--accent);transition:color .4s ease;}
+
+  nav ul{display:flex;gap:2rem;}
+  nav a{
+    font-size:.92rem;font-weight:500;
+    position:relative;padding:.2rem 0;
+  }
+  nav a::after{
+    content:'';position:absolute;left:0;bottom:-2px;
+    width:0;height:2px;background:var(--accent);
+    transition:width .25s ease, background .4s ease;
+  }
+  nav a:hover::after{width:100%;}
+
+  .nav-right{display:flex;align-items:center;gap:1.4rem;}
+
+  .toggle-wrap{
+    display:flex;align-items:center;gap:.6rem;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.08em;
+  }
+  .toggle{
+    width:52px;height:28px;border-radius:20px;
+    background:var(--ink);
+    border:none;cursor:pointer;
+    position:relative;
+    flex-shrink:0;
+    transition:background .3s ease;
+  }
+  .toggle::after{
+    content:'';
+    position:absolute;top:3px;left:3px;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--accent);
+    transition:transform .3s ease, background .4s ease;
+  }
+  body.mode-dev .toggle::after{transform:translateX(24px);}
+
+  .btn-icon-nav{display:none;}
+
+  /* ========== HERO ========== */
+  .hero{
+    padding:6.5rem 1.5rem 5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:3rem;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    margin-bottom:1.6rem;
+  }
+  .hero h1 .line2{
+    color:var(--accent);
+    transition:color .4s ease;
+  }
+  body.mode-dev .hero h1{font-size:clamp(2.1rem,4.4vw,3.6rem);}
+  body.mode-dev .hero h1 .line2::after{
+    content:'▌';
+    display:inline-block;
+    animation:blink 1s steps(1) infinite;
+    color:var(--accent);
+    font-size:.7em;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero p.lead{
+    font-size:1.15rem;
+    color:var(--ink-soft);
+    max-width:36ch;
+    margin-bottom:2.2rem;
+  }
+  .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;}
+
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;font-size:.85rem;
+    text-transform:uppercase;letter-spacing:.06em;
+    padding:.95rem 1.7rem;
+    border-radius:100px;
+    display:inline-flex;align-items:center;gap:.5rem;
+    border:2px solid var(--ink);
+    transition:transform .2s ease, background .25s ease, color .25s ease, border-color .4s ease;
+  }
+  .btn-solid{background:var(--ink);color:#fff;}
+  .btn-solid:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px);}
+  .btn-outline:hover{background:var(--ink);color:#fff;transform:translateY(-2px);}
+
+  /* Signature visual: photo duotone + bloc de couleurs / grille de code */
+  .hero-visual{
+    position:relative;
+    aspect-ratio:1/1;
+    border:2px solid var(--ink);
+    border-radius:22px;
+    overflow:hidden;
+    background:var(--accent-4);
+    transition:background .5s ease;
+  }
+  .hero-visual img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.15);
+    mix-blend-mode:luminosity;
+    opacity:.9;
+  }
+  .hero-visual::before{
+    content:'';
+    position:absolute;inset:0;
+    background:
+      linear-gradient(135deg, var(--accent) 0 24%, transparent 45%),
+      linear-gradient(-135deg, var(--accent-3) 0 30%, transparent 55%),
+      linear-gradient(45deg, var(--accent-2) 0 18%, transparent 40%),
+      linear-gradient(var(--accent-4), var(--accent-4));
+    mix-blend-mode:color;
+    opacity:.95;
+    transition:background .5s ease;
+  }
+  body.mode-dev .hero-visual::before{
+    background-image:
+      linear-gradient(var(--accent-4) 1px, transparent 1px),
+      linear-gradient(90deg, var(--accent-4) 1px, transparent 1px);
+    background-size:26px 26px;
+    background-color:transparent;
+    mix-blend-mode:normal;
+    opacity:.35;
+  }
+  body.mode-dev .hero-visual img{mix-blend-mode:luminosity;opacity:.75;}
+  .hero-visual .tag{
+    position:absolute;bottom:1.2rem;left:1.2rem;
+    background:#fff;border:2px solid var(--ink);
+    padding:.5rem .9rem;border-radius:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:.75rem;font-weight:700;
+    z-index:2;
+  }
+
+  /* ========== SECTION HEADERS ========== */
+  .section-head{max-width:640px;margin-bottom:3.2rem;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);}
+  .section-head p{color:var(--ink-soft);margin-top:.9rem;font-size:1.05rem;}
+
+  /* ========== ABOUT ========== */
+  .about{
+    background:var(--ink);color:#fff;
+    position:relative;overflow:hidden;
+  }
+  .about-bg{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.2) brightness(.55);
+    opacity:.5;
+    z-index:0;
+  }
+  .about::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg, var(--ink) 0%, rgba(20,18,26,.75) 40%, var(--ink) 100%);
+    z-index:0;
+  }
+  .about .wrap{position:relative;z-index:1;}
+  .about .eyebrow{color:var(--accent-2);}
+  .about .eyebrow::before{background:var(--accent-2);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
+  .about h2{font-size:clamp(1.9rem,3.4vw,2.6rem);color:#fff;margin-bottom:1.6rem;}
+  .about p{color:#d8d6e3;font-size:1.05rem;margin-bottom:1.2rem;}
+  blockquote{
+    font-family:var(--display-font);
+    font-size:1.4rem;font-weight:600;
+    border-left:3px solid var(--accent);
+    padding-left:1.4rem;
+    color:#fff;
+    margin-top:1.6rem;
+  }
+
+  /* ========== SKILLS ========== */
+  .skills-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .skill-card{
+    border:2px solid var(--ink);
+    border-radius:20px;
+    padding:2.2rem;
+  }
+  .skill-card h3{font-size:1.4rem;margin-bottom:.4rem;}
+  .skill-card .sub{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--ink-soft);margin-bottom:1.4rem;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:.6rem;}
+  .pill{
+    font-size:.85rem;font-weight:500;
+    padding:.5rem 1rem;border-radius:100px;
+    border:1.5px solid var(--ink);
+  }
+  .skill-card.design .pill{background:#FFF6E9;}
+  .skill-card.dev .pill{background:#EEF2FF;}
+
+  /* ========== PROJECTS ========== */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.6rem;
+  }
+  .project-card{
+    border:2px solid var(--ink);
+    border-radius:20px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .project-card:hover{transform:translateY(-6px);box-shadow:8px 8px 0 var(--ink);}
+  .project-thumb{
+    aspect-ratio:4/3;
+    position:relative;
+    overflow:hidden;
+  }
+  .project-thumb img{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    filter:grayscale(1) contrast(1.1);
+    transition:transform .4s ease;
+  }
+  .project-card:hover .project-thumb img{transform:scale(1.06);}
+  .project-thumb::after{
+    content:'';
+    position:absolute;inset:0;
+    mix-blend-mode:color;
+    opacity:.9;
+  }
+  .project-thumb span.badge{
+    position:absolute;top:.9rem;left:.9rem;
+    background:#fff;border:2px solid var(--ink);
+    font-family:'JetBrains Mono',monospace;
+    font-size:.7rem;font-weight:700;
+    padding:.3rem .7rem;border-radius:100px;
+    z-index:2;
+  }
+  .project-body{padding:1.4rem;flex:1;display:flex;flex-direction:column;}
+  .project-body h3{font-size:1.15rem;margin-bottom:.5rem;}
+  .project-body p{font-size:.92rem;color:var(--ink-soft);flex:1;margin-bottom:1rem;}
+  .tool-row{display:flex;flex-wrap:wrap;gap:.4rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--ink-soft);}
+  .tool-row span{border:1px solid #ccc;padding:.2rem .55rem;border-radius:6px;}
+
+  .thumb-1::after{background:linear-gradient(135deg,#FF4B3E,#FFC93C);}
+  .thumb-2::after{background:linear-gradient(135deg,#2B4EFF,#7B2FF7);}
+  .thumb-3::after{background:linear-gradient(135deg,#FFC93C,#00D9A3);}
+  .thumb-4::after{background:linear-gradient(135deg,#7B2FF7,#FF4B3E);}
+  .thumb-5::after{background:linear-gradient(135deg,#14121A,#2B4EFF);}
+  .thumb-6::after{background:linear-gradient(135deg,#00D9A3,#2B4EFF);}
+
+  /* ========== PROCESS ========== */
+  .process-list{display:grid;gap:0;border-top:2px solid var(--ink);}
+  .process-item{
+    display:grid;grid-template-columns:90px 1fr 1.4fr;
+    gap:2rem;align-items:baseline;
+    padding:1.8rem 0;border-bottom:2px solid var(--ink);
+  }
+  .process-item .num{font-family:var(--display-font);font-size:1.6rem;color:var(--accent);transition:color .4s ease;}
+  .process-item h3{font-size:1.15rem;}
+  .process-item p{color:var(--ink-soft);font-size:.95rem;}
+
+  /* ========== SERVICES ========== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;}
+  .service-card{
+    padding:2rem;border-radius:20px;
+    border:2px solid var(--ink);
+    background:#fff;
+  }
+  .service-card .ic{
+    width:44px;height:44px;border-radius:12px;
+    background:var(--accent);margin-bottom:1.2rem;
+    transition:background .4s ease;
+  }
+  .service-card h3{font-size:1.2rem;margin-bottom:.6rem;}
+  .service-card p{color:var(--ink-soft);font-size:.92rem;}
+
+  /* ========== CONTACT ========== */
+  .contact{
+    background:var(--ink);
+    color:#fff;
+    border-radius:28px;
+    margin:0 1.5rem 5rem;
+    padding:5rem 2.5rem;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .contact h2{color:#fff;font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1.2rem;}
+  .contact p{color:#d8d6e3;font-size:1.1rem;margin-bottom:2.2rem;}
+  .contact .btn-solid{background:var(--accent);border-color:var(--accent);color:#14121A;}
+  .contact .btn-solid:hover{background:#fff;border-color:#fff;}
+  .social-row{margin-top:2.4rem;display:flex;justify-content:center;gap:1.6rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;}
+  .social-row a{border-bottom:1px solid transparent;transition:border-color .2s;}
+  .social-row a:hover{border-color:#fff;}
+
+  footer{
+    padding:2.5rem 1.5rem;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+    font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--ink-soft);
+    border-top:2px solid var(--ink);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;max-width:340px;margin:0 auto;}
+    .about-grid{grid-template-columns:1fr;}
+    .skills-cols{grid-template-columns:1fr;}
+    .projects-grid{grid-template-columns:1fr 1fr;}
+    .services-grid{grid-template-columns:1fr;}
+    .process-item{grid-template-columns:50px 1fr;}
+    .process-item p{grid-column:2/3;}
+    nav ul{display:none;}
+  }
+  @media (max-width:560px){
+    section{padding:4.5rem 1.2rem;}
+    .projects-grid{grid-template-columns:1fr;}
+    .toggle-wrap span.label{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <a href="#top" class="logo">CARIN<span class="dot">.</span></a>
+    <nav>
+      <ul>
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#skills">Compétences</a></li>
+        <li><a href="#projects">Projets</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="toggle-wrap">
+        <span class="label" id="toggle-label">Design</span>
+        <button class="toggle" id="modeToggle" aria-pressed="false" aria-label="Basculer entre mode Design et mode Code"></button>
+        <span class="label" id="toggle-label-2" style="opacity:.4">Code</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow" id="eyebrow-text">Graphiste · Développeur Web &amp; App</div>
+        <h1>Je conçois des identités.<br><span class="line2" id="hero-line2">Je développe des expériences.</span></h1>
+        <p class="lead">Basé au Bénin, je conçois des identités visuelles fortes et je les fais vivre en ligne — du logo au code, jusqu'au produit fini.</p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn btn-solid">Voir mes projets</a>
+          <a href="#contact" class="btn btn-outline">Me contacter</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://picsum.photos/seed/carin-hero/800/800" alt="" loading="lazy">
+        <span class="tag" id="hero-tag">✎ Design mode</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="about" id="about">
+    <img class="about-bg" src="https://picsum.photos/seed/carin-atelier/1600/900" alt="" loading="lazy">
+    <div class="wrap about-grid">
+      <div>
+        <div class="eyebrow">À propos</div>
+        <h2>Deux métiers, un seul regard.</h2>
+      </div>
+      <div>
+        <p>Je suis graphiste et développeur — un profil hybride qui pense l'identité visuelle et l'expérience numérique comme un seul et même projet. Chaque marque que je dessine, je peux aussi la coder.</p>
+        <p>Formé au design graphique, autodidacte en développement web et mobile, je travaille aujourd'hui avec des porteurs de projets qui ont besoin d'une identité cohérente : sur papier, sur écran, du premier croquis jusqu'à la mise en ligne.</p>
+        <blockquote>« Le bon design ne s'arrête pas à la maquette : il continue jusque dans le code. »</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Compétences</div>
+        <h2>Deux boîtes à outils, une seule vision.</h2>
+        <p>Je passe naturellement d'Illustrator à VS Code — la cohérence visuelle et technique est ce qui relie les deux.</p>
+      </div>
+      <div class="skills-cols">
+        <div class="skill-card design">
+          <h3>Design</h3>
+          <div class="sub">// identité &amp; direction artistique</div>
+          <div class="pill-row">
+            <span class="pill">Identité visuelle</span>
+            <span class="pill">Direction artistique</span>
+            <span class="pill">UI / UX Design</span>
+            <span class="pill">Typographie</span>
+            <span class="pill">Print &amp; Packaging</span>
+            <span class="pill">Illustration</span>
+            <span class="pill">Figma / Adobe CC</span>
+          </div>
+        </div>
+        <div class="skill-card dev">
+          <h3>Développement</h3>
+          <div class="sub">// web &amp; applications</div>
+          <div class="pill-row">
+            <span class="pill">HTML / CSS / JS</span>
+            <span class="pill">React</span>
+            <span class="pill">PHP / Node.js</span>
+            <span class="pill">Bases de données</span>
+            <span class="pill">Intégration API</span>
+            <span class="pill">Responsive Design</span>
+            <span class="pill">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Projets</div>
+        <h2>Sélection de projets</h2>
+        <p>Projets de démonstration — à remplacer par tes propres réalisations (visuels, textes, liens).</p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-thumb thumb-1"><img src="https://picsum.photos/seed/carin-aura/600/450" alt="Identité de marque Aura" loading="lazy"><span class="badge">Design</span></div>
+          <div class="project-body">
+            <h3>Aura — Identité de marque</h3>
+            <p>Système d'identité visuelle pour un studio de bien-être : logo, palette, papeterie et supports print.</p>
+            <div class="tool-row"><span>Illustrator</span><span>Print</span><span>Branding</span></div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb thumb-2"><img src="https://picsum.photos/seed/carin-nova/600/450" alt="Interface application Nova" loading="lazy"><span class="badge">Design + Dev</span></div>
+          <div class="project-body">
+            <h3>Nova — App bancaire mobile</h3>
+            <p>UI/UX et intégration front-end d'une application de gestion financière, du wireframe au produit interactif.</p>
+            <div class="tool-row"><span>Figma</span><span>React</span><span>API</span></div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb thumb-3"><img src="https://picsum.photos/seed/carin-marche/600/450" alt="Plateforme e-commerce Marché Local" loading="lazy"><span class="badge">Dev</span></div>
+          <div class="project-body">
+            <h3>Marché Local — Plateforme e-commerce</h3>
+            <p>Site marchand complet pour producteurs locaux : catalogue, panier et paiement, pensé mobile-first.</p>
+            <div class="tool-row"><span>PHP</span><span>MySQL</span><span>JS</span></div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb thumb-4"><img src="https://picsum.photos/seed/carin-kaya/600/450" alt="Packaging textile Kaya" loading="lazy"><span class="badge">Design</span></div>
+          <div class="project-body">
+            <h3>Kaya — Packaging &amp; identité</h3>
+            <p>Direction artistique et packaging pour une marque de textile artisanal, inspirée des motifs locaux.</p>
+            <div class="tool-row"><span>Illustrator</span><span>Packaging</span></div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb thumb-5"><img src="https://picsum.photos/seed/carin-pulse/600/450" alt="Landing page Pulse" loading="lazy"><span class="badge">Dev</span></div>
+          <div class="project-body">
+            <h3>Pulse — Landing page SaaS</h3>
+            <p>Page d'atterrissage performante pour un outil SaaS : animation au scroll, formulaire, tunnel de conversion.</p>
+            <div class="tool-row"><span>HTML/CSS</span><span>JS</span><span>Perf</span></div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb thumb-6"><img src="https://picsum.photos/seed/carin-griot/600/450" alt="Application culturelle Griot" loading="lazy"><span class="badge">Design + Dev</span></div>
+          <div class="project-body">
+            <h3>Griot — App culturelle</h3>
+            <p>Application mobile de valorisation du patrimoine oral : direction artistique et prototype fonctionnel.</p>
+            <div class="tool-row"><span>Figma</span><span>Flutter</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROCESS ========== -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Méthode</div>
+        <h2>Comment je travaille</h2>
+      </div>
+      <div class="process-list">
+        <div class="process-item">
+          <div class="num">01</div>
+          <h3>Découverte</h3>
+          <p>Écoute du besoin, du public cible et des contraintes techniques du projet.</p>
+        </div>
+        <div class="process-item">
+          <div class="num">02</div>
+          <h3>Concept</h3>
+          <p>Exploration visuelle, moodboards et premières pistes d'identité ou d'architecture technique.</p>
+        </div>
+        <div class="process-item">
+          <div class="num">03</div>
+          <h3>Création</h3>
+          <p>Design final et développement en parallèle, avec allers-retours réguliers.</p>
+        </div>
+        <div class="process-item">
+          <div class="num">04</div>
+          <h3>Livraison</h3>
+          <p>Mise en ligne, fichiers sources et accompagnement après lancement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Services</div>
+        <h2>Ce que je peux faire pour toi</h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="ic"></div>
+          <h3>Identité de marque</h3>
+          <p>Logo, charte graphique, papeterie et déclinaisons print pour donner une image cohérente à ton projet.</p>
+        </div>
+        <div class="service-card">
+          <div class="ic"></div>
+          <h3>Sites web &amp; applications</h3>
+          <p>Conception et développement de sites vitrines, e-commerce ou applications sur mesure.</p>
+        </div>
+        <div class="service-card">
+          <div class="ic"></div>
+          <h3>UI / UX Design</h3>
+          <p>Interfaces claires et engageantes, pensées pour l'usage réel et la conversion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="wrap contact">
+      <div class="eyebrow" style="color:var(--accent-2)">Disponible pour de nouveaux projets</div>
+      <h2>Discutons de ton projet.</h2>
+      <p>Une idée à concrétiser, un site à créer, une identité à repenser ? Écris-moi.</p>
+      <div class="hero-ctas" style="justify-content:center;">
+        <a href="mailto:assogbacarin83@gmail.com" class="btn btn-solid">assogbacarin83@gmail.com</a>
+        <a href="https://wa.me/2290163654063" target="_blank" rel="noopener" class="btn btn-outline" style="border-color:#fff;color:#fff;">WhatsApp</a>
+      </div>
+      <div class="social-row">
+        <a href="#">LinkedIn</a>
+        <a href="#">Behance</a>
+        <a href="#">GitHub</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Carin — Graphiste &amp; Développeur</span>
+  <span>Fait avec HTML, CSS &amp; un peu de café ☕</span>
+</footer>
+
+<script>
+  const toggle = document.getElementById('modeToggle');
+  const body = document.body;
+  const eyebrow = document.getElementById('eyebrow-text');
+  const line2 = document.getElementById('hero-line2');
+  const tag = document.getElementById('hero-tag');
+  const label1 = document.getElementById('toggle-label');
+  const label2 = document.getElementById('toggle-label-2');
+
+  toggle.addEventListener('click', () => {
+    const isDev = body.classList.toggle('mode-dev');
+    toggle.setAttribute('aria-pressed', isDev);
+    eyebrow.textContent = isDev ? 'Développeur Web & App · Graphiste' : 'Graphiste · Développeur Web & App';
+    line2.textContent = isDev ? 'Je développe des expériences.' : 'Je développe des expériences.';
+    tag.textContent = isDev ? '</> Dev mode' : '✎ Design mode';
+    label1.style.opacity = isDev ? '.4' : '1';
+    label2.style.opacity = isDev ? '1' : '.4';
+  });
+</script>
+
+</body>
+</html>
